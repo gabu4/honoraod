@@ -12,11 +12,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.honoraod"
+        applicationId = "com.gabu4.honoraod"
         minSdk = 34
         targetSdk = 37
-        versionCode = 3
-        versionName = "0.9.1"
+        versionCode = 4
+        versionName = "0.9.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

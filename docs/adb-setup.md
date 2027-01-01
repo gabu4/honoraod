@@ -74,13 +74,13 @@ bash scripts/grant_write_secure_settings.sh SERIAL_NUMBER
 Ugyanez a művelet segédprogram nélkül is elvégezhető:
 
 ```text
-adb shell pm grant com.example.honoraod android.permission.WRITE_SECURE_SETTINGS
+adb shell pm grant com.gabu4.honoraod android.permission.WRITE_SECURE_SETTINGS
 ```
 
 Több csatlakoztatott eszköz esetén az `adb -s SERIAL_NUMBER` részt is add hozzá:
 
 ```text
-adb -s SERIAL_NUMBER shell pm grant com.example.honoraod android.permission.WRITE_SECURE_SETTINGS
+adb -s SERIAL_NUMBER shell pm grant com.gabu4.honoraod android.permission.WRITE_SECURE_SETTINGS
 ```
 
 Siker esetén a parancs hibajelzés nélkül visszatér. Ezután nyisd meg a Honor AOD alkalmazást, frissítsd a diagnosztikát, és ellenőrizd, hogy a `WRITE_SECURE_SETTINGS` engedély megadottként jelenik-e meg.
@@ -168,13 +168,13 @@ bash scripts/grant_write_secure_settings.sh SERIAL_NUMBER
 You can also grant it directly without a helper:
 
 ```text
-adb shell pm grant com.example.honoraod android.permission.WRITE_SECURE_SETTINGS
+adb shell pm grant com.gabu4.honoraod android.permission.WRITE_SECURE_SETTINGS
 ```
 
 When multiple devices are connected, include `adb -s SERIAL_NUMBER`:
 
 ```text
-adb -s SERIAL_NUMBER shell pm grant com.example.honoraod android.permission.WRITE_SECURE_SETTINGS
+adb -s SERIAL_NUMBER shell pm grant com.gabu4.honoraod android.permission.WRITE_SECURE_SETTINGS
 ```
 
 On success, the command returns without an error. Open Honor AOD, refresh diagnostics, and confirm that `WRITE_SECURE_SETTINGS` is shown as granted.

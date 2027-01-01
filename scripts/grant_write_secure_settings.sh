@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PACKAGE_NAME="com.example.honoraod"
+PACKAGE_NAME="com.gabu4.honoraod"
 PERMISSION="android.permission.WRITE_SECURE_SETTINGS"
 
 if (( $# > 1 )); then

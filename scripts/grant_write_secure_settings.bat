@@ -1,7 +1,7 @@
 @echo off
 setlocal
 
-set "PACKAGE_NAME=com.example.honoraod"
+set "PACKAGE_NAME=com.gabu4.honoraod"
 set "PERMISSION=android.permission.WRITE_SECURE_SETTINGS"
 
 if not "%~2"=="" (
