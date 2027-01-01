@@ -15,8 +15,6 @@ A small Android app for configuring Honor Always-On Display (AOD) options.
 4. A beállítások módosításkor azonnal alkalmazódnak. A művelet eredményéről szóló üzenet 3 másodperc után eltűnik.
 5. A fejléc **EN/HU** gombjával válthatsz angol és magyar nyelv között.
 
-A módok a következő `Settings.Secure` értékeket használják: `aod_display_mode` (0 = intelligens, 1 = időzített, 2 = egész nap), `enable_full_screen_AOD` (0 = részleges, 1 = teljes képernyő, 2 = teljes képernyőhöz igazított részleges), `aod_switch` (0/1 = ki/be), `aod_show_notice_switch` (0/1 = értesítési ikonok ki/be). Az időzítés a `aod_start_hour`, `aod_start_minute`, `aod_end_hour` és `aod_end_minute` kulcsokat használja. A támogatás a készülék Honor/MagicOS-verziójától függhet.
-
 ### WRITE_SECURE_SETTINGS engedély megadása ADB-vel
 
 Az alkalmazás közvetlen beállításmódosításához egyszer meg kell adni a `WRITE_SECURE_SETTINGS` engedélyt. Ehhez nem kell root, de a telefonon engedélyezni kell az USB-hibakeresést.
@@ -48,8 +46,6 @@ A segéd sikertelenül leáll, ha az `adb` nem található, a készülék nincs 
 3. Choose the styled **Full screen** or **Partial screen** appearance, and toggle notification icons.
 4. Changes are applied immediately. The result message at the bottom disappears after 3 seconds.
 5. Use the **EN/HU** button in the header to switch between English and Hungarian.
-
-The modes use these `Settings.Secure` values: `aod_display_mode` (0 = intelligent, 1 = scheduled, 2 = all day), `enable_full_screen_AOD` (0 = partial, 1 = full screen, 2 = partial adapted to full screen), `aod_switch` (0/1 = off/on), and `aod_show_notice_switch` (0/1 = notification icons off/on). Scheduling uses `aod_start_hour`, `aod_start_minute`, `aod_end_hour`, and `aod_end_minute`. Support may vary by Honor/MagicOS version.
 
 ### Granting WRITE_SECURE_SETTINGS with ADB
 
