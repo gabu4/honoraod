@@ -8,14 +8,19 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AccessTime
 import androidx.compose.material.icons.rounded.DeveloperMode
 import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -71,6 +76,7 @@ fun MainAodScreen(
         appLocales[0].language
     }
     var languageMenuExpanded by remember { mutableStateOf(false) }
+    var showLicenseDialog by remember { mutableStateOf(false) }
     var showDiagnostics by remember { mutableStateOf(false) }
     var userSelectedScreen by remember { mutableStateOf(false) }
 
@@ -120,7 +126,7 @@ fun MainAodScreen(
                 title = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
-                            imageVector = Icons.Rounded.Tune,
+                            imageVector = Icons.Rounded.AccessTime,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(24.dp)
@@ -155,6 +161,13 @@ fun MainAodScreen(
                                 onClick = {
                                     viewModel.clearStatusMessage()
                                     localeManager.applicationLocales = LocaleList.forLanguageTags("hu")
+                                    languageMenuExpanded = false
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.license_menu)) },
+                                onClick = {
+                                    showLicenseDialog = true
                                     languageMenuExpanded = false
                                 }
                             )
@@ -260,6 +273,29 @@ fun MainAodScreen(
                 }
             }
         }
+    }
+
+    if (showLicenseDialog) {
+        val licenseText = remember(context) {
+            context.assets.open("LICENSE").bufferedReader().use { it.readText() }
+        }
+        AlertDialog(
+            onDismissRequest = { showLicenseDialog = false },
+            title = { Text(stringResource(R.string.license_dialog_title)) },
+            text = {
+                Text(
+                    text = stringResource(R.string.license_dialog_notice) + "\n\n" + licenseText,
+                    modifier = Modifier
+                        .heightIn(max = 480.dp)
+                        .verticalScroll(rememberScrollState())
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { showLicenseDialog = false }) {
+                    Text(stringResource(R.string.button_got_it))
+                }
+            }
+        )
     }
 
     if (uiState.showAdbDialog) {

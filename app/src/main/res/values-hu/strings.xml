@@ -8,6 +8,9 @@
     <string name="open_diagnostics_permission_warning">Diagnosztika megnyitása - végrehajtási jogosultság hiányzik</string>
     <string name="language_english">English</string>
     <string name="language_hungarian">Magyar</string>
+    <string name="license_menu">Licenc: GPL-3.0-only</string>
+    <string name="license_dialog_title">A Honor AOD licence</string>
+    <string name="license_dialog_notice">Copyright © Honor AOD közreműködői. Ez a program szabad szoftver, GNU GPL 3. verzió szerinti licenc alatt. A licenc feltételei szerint továbbadható és módosítható. Garanciát nem vállalunk érte. A teljes licencszöveg alább olvasható.</string>
 
     <string name="aod_settings_title">Mindig bekapcsolt kijelző</string>
     <string name="aod_enabled">AOD</string>
@@ -83,6 +86,7 @@
     <string name="device_os_format">Rendszer: Android %1$s (API %2$d)</string>
     <string name="device_os_magic_format">Rendszer: Android %1$s (API %2$d) • MagicOS %3$s</string>
     <string name="execution_permissions">Végrehajtási jogosultságok</string>
+    <string name="execution_permissions_hint">A működéshez elég egyetlen végrehajtási módot engedélyezni; nem kell mindegyiket beállítani.</string>
     <string name="secure_settings_permission">WRITE_SECURE_SETTINGS (ADB)</string>
     <string name="settings_api_active">Közvetlen Settings API aktív</string>
     <string name="permission_direct_required">Közvetlen alkalmazásvégrehajtáshoz szükséges</string>

@@ -8,6 +8,9 @@
     <string name="open_diagnostics_permission_warning">Open diagnostics - execution permission missing</string>
     <string name="language_english">English</string>
     <string name="language_hungarian">Magyar</string>
+    <string name="license_menu">License: GPL-3.0-only</string>
+    <string name="license_dialog_title">Honor AOD license</string>
+    <string name="license_dialog_notice">Copyright © Honor AOD contributors. This app is free software licensed under GNU GPL version 3 only. You may redistribute and modify it under those terms. It comes without warranty. The complete license text follows.</string>
 
     <string name="aod_settings_title">Always-on display</string>
     <string name="aod_enabled">AOD</string>
@@ -83,6 +86,7 @@
     <string name="device_os_format">OS: Android %1$s (API %2$d)</string>
     <string name="device_os_magic_format">OS: Android %1$s (API %2$d) • MagicOS %3$s</string>
     <string name="execution_permissions">Execution permissions</string>
+    <string name="execution_permissions_hint">Only one execution method needs to be available; you do not need to enable all of them.</string>
     <string name="secure_settings_permission">WRITE_SECURE_SETTINGS (ADB)</string>
     <string name="settings_api_active">Direct Settings API active</string>
     <string name="permission_direct_required">Required for direct app execution</string>

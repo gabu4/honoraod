@@ -69,3 +69,13 @@ For the full walkthrough and troubleshooting, see the [step-by-step ADB setup gu
 6. After it succeeds, open the app and refresh diagnostics.
 
 The helper exits with an error if `adb` is missing, the device is unauthorized, or the app is not installed. Grant the permission again after reinstalling the app. Shizuku or root access are also supported alternatives; see the [detailed Shizuku setup guide](docs/shizuku-setup.md).
+
+## License
+
+### Magyar
+
+A Honor AOD saját forráskódja a **GNU General Public License v3.0 only** (`GPL-3.0-only`) licence alatt érhető el. A teljes licencszöveget a gyökérkönyvtárban lévő [`LICENSE`](LICENSE) fájl tartalmazza; az alkalmazásban a fejléc nyelvmenüjéből is megnyitható. Az egyes külső függőségekre és harmadik féltől származó tartalmakra azok saját licencei vonatkoznak.
+
+### English
+
+Honor AOD's own source code is licensed under the **GNU General Public License v3.0 only** (`GPL-3.0-only`). The complete license is in the root [`LICENSE`](LICENSE) file and can also be opened from the language menu in the app header. External dependencies and third-party materials remain under their respective licenses.
