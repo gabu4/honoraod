@@ -21,6 +21,8 @@ A módok a következő `Settings.Secure` értékeket használják: `aod_display_
 
 Az alkalmazás közvetlen beállításmódosításához egyszer meg kell adni a `WRITE_SECURE_SETTINGS` engedélyt. Ehhez nem kell root, de a telefonon engedélyezni kell az USB-hibakeresést.
 
+Részletes, hibaelhárítást is tartalmazó útmutató: [ADB-beállítás lépésről lépésre](docs/adb-setup.md).
+
 1. Telepítsd az alkalmazást a telefonra.
 2. A telefonon engedélyezd a **Fejlesztői beállítások → USB-hibakeresés** lehetőséget, csatlakoztasd a számítógéphez, és fogadd el az RSA-engedélykérést.
 3. Telepítsd az Android SDK **Platform-Tools** csomagját, és legyen az `adb` parancs a `PATH` változóban. Ellenőrzés: `adb devices`.
@@ -52,6 +54,8 @@ The modes use these `Settings.Secure` values: `aod_display_mode` (0 = intelligen
 ### Granting WRITE_SECURE_SETTINGS with ADB
 
 The app needs the `WRITE_SECURE_SETTINGS` permission to change settings directly. Root access is not required, but USB debugging must be enabled on the phone.
+
+For the full walkthrough and troubleshooting, see the [step-by-step ADB setup guide](docs/adb-setup.md).
 
 1. Install the app on the phone.
 2. Enable **Developer options → USB debugging**, connect the phone to the computer, and accept the RSA authorization prompt.
