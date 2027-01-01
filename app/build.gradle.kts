@@ -15,8 +15,8 @@ android {
         applicationId = "com.example.honoraod"
         minSdk = 34
         targetSdk = 37
-        versionCode = 2
-        versionName = "0.9"
+        versionCode = 3
+        versionName = "0.9.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -25,7 +25,7 @@ android {
         release {
             optimization {
                 enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+                packageScope = setOf("androidx.**", "kotlinx.**")
             }
         }
     }
