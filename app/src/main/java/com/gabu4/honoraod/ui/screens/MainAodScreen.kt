@@ -31,6 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -52,6 +53,7 @@ import com.gabu4.honoraod.ui.components.DiagnosticDashboardCard
 import com.gabu4.honoraod.ui.components.ExecutionResultBanner
 import com.gabu4.honoraod.ui.state.AodUiState
 import com.gabu4.honoraod.ui.viewmodel.AodViewModel
+import rikka.shizuku.Shizuku
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -71,6 +73,28 @@ fun MainAodScreen(
     var languageMenuExpanded by remember { mutableStateOf(false) }
     var showDiagnostics by remember { mutableStateOf(false) }
     var userSelectedScreen by remember { mutableStateOf(false) }
+
+    DisposableEffect(viewModel) {
+        val binderReceivedListener = Shizuku.OnBinderReceivedListener {
+            viewModel.refreshDiagnostics()
+        }
+        val binderDeadListener = Shizuku.OnBinderDeadListener {
+            viewModel.refreshDiagnostics()
+        }
+        val permissionResultListener = Shizuku.OnRequestPermissionResultListener { _, _ ->
+            viewModel.refreshDiagnostics()
+        }
+
+        Shizuku.addBinderReceivedListenerSticky(binderReceivedListener)
+        Shizuku.addBinderDeadListener(binderDeadListener)
+        Shizuku.addRequestPermissionResultListener(permissionResultListener)
+
+        onDispose {
+            Shizuku.removeBinderReceivedListener(binderReceivedListener)
+            Shizuku.removeBinderDeadListener(binderDeadListener)
+            Shizuku.removeRequestPermissionResultListener(permissionResultListener)
+        }
+    }
 
     LaunchedEffect(currentLanguage) {
         viewModel.refreshDiagnostics()
