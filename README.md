@@ -34,7 +34,7 @@ Részletes, hibaelhárítást is tartalmazó útmutató: [ADB-beállítás lép�
    - **Linux:** `bash scripts/grant_write_secure_settings.sh SOROZATSZÁM`
 6. Sikeres futás után nyisd meg az alkalmazást, és frissítsd a diagnosztikát.
 
-A segéd sikertelenül leáll, ha az `adb` nem található, a készülék nincs engedélyezve vagy az alkalmazás nincs telepítve. Újratelepítés után az engedélyt ismét meg kell adni. Alternatív végrehajtási lehetőségként Shizuku vagy root is használható.
+A segéd sikertelenül leáll, ha az `adb` nem található, a készülék nincs engedélyezve vagy az alkalmazás nincs telepítve. Újratelepítés után az engedélyt ismét meg kell adni. Alternatívaként Shizuku vagy root-hozzáférés is használható; részletes leírás: [Shizuku beállítása](docs/shizuku-setup.md).
 
 ## English
 
@@ -68,4 +68,4 @@ For the full walkthrough and troubleshooting, see the [step-by-step ADB setup gu
    - **Linux:** `bash scripts/grant_write_secure_settings.sh SERIAL`
 6. After it succeeds, open the app and refresh diagnostics.
 
-The helper exits with an error if `adb` is missing, the device is unauthorized, or the app is not installed. Grant the permission again after reinstalling the app. Shizuku or root are also supported execution alternatives.
+The helper exits with an error if `adb` is missing, the device is unauthorized, or the app is not installed. Grant the permission again after reinstalling the app. Shizuku or root access are also supported alternatives; see the [detailed Shizuku setup guide](docs/shizuku-setup.md).

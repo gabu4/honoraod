@@ -3,6 +3,9 @@
     <string name="main_title">Honor AOD</string>
     <string name="adb_guide">ADB útmutató</string>
     <string name="refresh_diagnostics">Diagnosztika frissítése</string>
+    <string name="open_diagnostics">Készülékdiagnosztika megnyitása</string>
+    <string name="open_aod_settings">AOD-beállítások megnyitása</string>
+    <string name="open_diagnostics_permission_warning">Diagnosztika megnyitása - végrehajtási jogosultság hiányzik</string>
     <string name="language_english">English</string>
     <string name="language_hungarian">Magyar</string>
 
@@ -27,15 +30,22 @@
     <string name="schedule_times_title">Időzítés</string>
     <string name="schedule_start_time">AOD bekapcsolása</string>
     <string name="schedule_end_time">AOD kikapcsolása</string>
-    <string name="time_not_set">--:--</string>
-    <string name="aod_settings_applied">AOD-beállítások frissítve: %1$d/%2$d.</string>
-    <string name="aod_settings_failed">Nem sikerült minden AOD-beállítást módosítani (%1$d/%2$d sikerült). Ellenőrizd a jogosultságokat.</string>
+    <plurals name="aod_settings_applied">
+        <item quantity="one">AOD-beállítás frissítve: %1$d/%2$d.</item>
+        <item quantity="other">AOD-beállítások frissítve: %1$d/%2$d.</item>
+    </plurals>
+    <plurals name="aod_settings_failed">
+        <item quantity="one">Nem sikerült minden AOD-beállítást módosítani. %1$d/%2$d beállítás frissült. Ellenőrizd a jogosultságokat.</item>
+        <item quantity="other">Nem sikerült minden AOD-beállítást módosítani. %1$d/%2$d beállítás frissült. Ellenőrizd a jogosultságokat.</item>
+    </plurals>
     <string name="settings_loading">A jelenlegi AOD-beállítások beolvasása…</string>
     <string name="settings_values_unavailable">Néhány jelenlegi érték nem olvasható. A kiválasztott beállítás ettől még alkalmazható.</string>
 
     <string name="preset_library_title">AOD-beállítások</string>
-    <string name="presets_available">Elérhető beállítások: %1$d</string>
-    <string name="empty_presets_title">Nincs elérhető beállítás</string>
+    <plurals name="presets_available">
+        <item quantity="one">Elérhető AOD-beállítás: %1$d</item>
+        <item quantity="other">Elérhető AOD-beállítás: %1$d</item>
+    </plurals>
     <string name="empty_presets_description">Az AOD-beállítások fent módosíthatók.</string>
     <string name="preset_recommended">AJÁNLOTT</string>
     <plurals name="command_count">
@@ -43,8 +53,14 @@
         <item quantity="other">%1$d parancs</item>
     </plurals>
     <string name="preset_applying">Alkalmazás: %1$s…</string>
-    <string name="preset_applied_success">Alkalmazva: %1$s (%2$d/%3$d parancs).</string>
-    <string name="preset_applied_warning">%1$s hibákkal alkalmazva (%2$d/%3$d parancs sikerült).</string>
+    <plurals name="preset_applied_success">
+        <item quantity="one">Alkalmazva: %1$s (%2$d/%3$d parancs).</item>
+        <item quantity="other">Alkalmazva: %1$s (%2$d/%3$d parancs).</item>
+    </plurals>
+    <plurals name="preset_applied_warning">
+        <item quantity="one">%1$s hibákkal alkalmazva (%2$d/%3$d parancs sikerült).</item>
+        <item quantity="other">%1$s hibákkal alkalmazva (%2$d/%3$d parancs sikerült).</item>
+    </plurals>
     <string name="button_applying">Alkalmazás…</string>
     <string name="button_apply">Alkalmazás</string>
     <string name="preset_all_day_title">Egész napos AOD</string>
@@ -79,7 +95,10 @@
     <string name="root_missing">Nincs root-hozzáférés</string>
     <string name="button_grant_adb">ADB útmutató</string>
     <string name="button_shizuku">Shizuku</string>
-    <string name="recommendations_count">Javasolt beállítás: %1$d</string>
+    <plurals name="recommendations_count">
+        <item quantity="one">Javasolt beállítás: %1$d</item>
+        <item quantity="other">Javasolt beállítás: %1$d</item>
+    </plurals>
     <string name="diag_rec_grant_adb">A WRITE_SECURE_SETTINGS jogosultság ADB-n keresztül adható meg: adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</string>
     <string name="diag_rec_shizuku">Indítsd el a Shizukut, és add meg neki az engedélyt a Honor AOD-hoz.</string>
     <string name="diag_rec_root">A parancsok automatikus futtatásához root-hozzáférés is adható.</string>
@@ -127,7 +146,10 @@
 
     <string name="banner_preset_success">A beállítás sikeresen alkalmazva</string>
     <string name="banner_preset_warning">A beállítás figyelmeztetésekkel alkalmazva</string>
-    <string name="banner_mode">Mód: %1$s • %2$d/%3$d sikeres</string>
+    <plurals name="banner_mode">
+        <item quantity="one">Mód: %1$s • %2$d/%3$d parancs sikeres</item>
+        <item quantity="other">Mód: %1$s • %2$d/%3$d parancs sikeres</item>
+    </plurals>
     <string name="banner_dismiss">Állapotüzenet bezárása</string>
     <string name="execution_mode_settings">Settings API</string>
     <string name="execution_mode_shizuku">Shizuku</string>

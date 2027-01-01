@@ -94,7 +94,7 @@ Siker esetén a parancs hibajelzés nélkül visszatér. Ezután nyisd meg a Hon
 - **`SecurityException` vagy `not allowed`:** ellenőrizd a csomagnevet, az engedélyezett ADB-kapcsolatot és azt, hogy az alkalmazás telepítve van-e. Egyes gyártói rendszerverziók eltérően korlátozhatják a védett beállítások módosítását.
 - **Újratelepítetted az alkalmazást:** futtasd újra az engedélyező parancsot; eltávolítás után az engedély elveszhet.
 
-Az USB-hibakeresés engedélyezése után a számítógép hozzáférést kap az ADB-funkciókhoz. Csak megbízható gépet engedélyezz, és ha már nincs rá szükség, kapcsold ki az USB-hibakeresést. A beállításmódosításhoz alternatív végrehajtási mód a Shizuku vagy a root-hozzáférés.
+Az USB-hibakeresés engedélyezése után a számítógép hozzáférést kap az ADB-funkciókhoz. Csak megbízható gépet engedélyezz, és ha már nincs rá szükség, kapcsold ki az USB-hibakeresést. A Shizuku alternatív beállítását a [részletes Shizuku-útmutató](shizuku-setup.md) ismerteti; root-hozzáférés szintén használható.
 
 ## English
 
@@ -188,4 +188,4 @@ On success, the command returns without an error. Open Honor AOD, refresh diagno
 - **`SecurityException` or `not allowed`:** check the package name, ADB authorization, and app installation. Some vendor OS versions may impose additional restrictions on protected settings.
 - **After reinstalling the app:** run the grant command again; uninstalling can clear the grant.
 
-USB debugging gives the authorized computer access to ADB functions. Authorize only trusted computers and turn off USB debugging when you no longer need it. Shizuku or root access are alternative execution methods.
+USB debugging gives the authorized computer access to ADB functions. Authorize only trusted computers and turn off USB debugging when you no longer need it. The [detailed Shizuku setup guide](shizuku-setup.md) covers the alternative Shizuku method; root access is also supported.

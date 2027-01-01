@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.honoraod"
+    namespace = "com.gabu4.honoraod"
     compileSdk {
         version = release(37)
     }
@@ -15,8 +15,8 @@ android {
         applicationId = "com.gabu4.honoraod"
         minSdk = 34
         targetSdk = 37
-        versionCode = 4
-        versionName = "0.9.2"
+        versionCode = 5
+        versionName = "0.9.3"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

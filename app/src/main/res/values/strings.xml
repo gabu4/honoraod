@@ -3,6 +3,9 @@
     <string name="main_title">Honor AOD</string>
     <string name="adb_guide">ADB guide</string>
     <string name="refresh_diagnostics">Refresh diagnostics</string>
+    <string name="open_diagnostics">Open device diagnostics</string>
+    <string name="open_aod_settings">Open AOD settings</string>
+    <string name="open_diagnostics_permission_warning">Open diagnostics - execution permission missing</string>
     <string name="language_english">English</string>
     <string name="language_hungarian">Magyar</string>
 
@@ -27,15 +30,22 @@
     <string name="schedule_times_title">Scheduled hours</string>
     <string name="schedule_start_time">AOD turns on</string>
     <string name="schedule_end_time">AOD turns off</string>
-    <string name="time_not_set">--:--</string>
-    <string name="aod_settings_applied">Updated %1$d of %2$d AOD settings.</string>
-    <string name="aod_settings_failed">Could not update all AOD settings (%1$d/%2$d succeeded). Check execution permissions.</string>
+    <plurals name="aod_settings_applied">
+        <item quantity="one">Updated %1$d of %2$d AOD setting.</item>
+        <item quantity="other">Updated %1$d of %2$d AOD settings.</item>
+    </plurals>
+    <plurals name="aod_settings_failed">
+        <item quantity="one">Could not update all AOD settings. %1$d of %2$d setting was updated. Check execution permissions.</item>
+        <item quantity="other">Could not update all AOD settings. %1$d of %2$d settings were updated. Check execution permissions.</item>
+    </plurals>
     <string name="settings_loading">Reading current AOD settings…</string>
     <string name="settings_values_unavailable">Some current values are unavailable. Selecting an option will still apply it.</string>
 
     <string name="preset_library_title">AOD presets</string>
-    <string name="presets_available">%1$d presets available</string>
-    <string name="empty_presets_title">No presets available</string>
+    <plurals name="presets_available">
+        <item quantity="one">%1$d preset available</item>
+        <item quantity="other">%1$d presets available</item>
+    </plurals>
     <string name="empty_presets_description">AOD settings can be changed above.</string>
     <string name="preset_recommended">RECOMMENDED</string>
     <plurals name="command_count">
@@ -43,8 +53,14 @@
         <item quantity="other">%1$d commands</item>
     </plurals>
     <string name="preset_applying">Applying %1$s…</string>
-    <string name="preset_applied_success">Applied %1$s (%2$d/%3$d commands).</string>
-    <string name="preset_applied_warning">Applied %1$s with errors (%2$d/%3$d commands succeeded).</string>
+    <plurals name="preset_applied_success">
+        <item quantity="one">Applied %1$s (%2$d/%3$d command).</item>
+        <item quantity="other">Applied %1$s (%2$d/%3$d commands).</item>
+    </plurals>
+    <plurals name="preset_applied_warning">
+        <item quantity="one">Applied %1$s with errors (%2$d/%3$d command succeeded).</item>
+        <item quantity="other">Applied %1$s with errors (%2$d/%3$d commands succeeded).</item>
+    </plurals>
     <string name="button_applying">Applying…</string>
     <string name="button_apply">Apply</string>
     <string name="preset_all_day_title">All-day AOD</string>
@@ -79,7 +95,10 @@
     <string name="root_missing">No root access</string>
     <string name="button_grant_adb">ADB guide</string>
     <string name="button_shizuku">Shizuku</string>
-    <string name="recommendations_count">%1$d setup recommendations</string>
+    <plurals name="recommendations_count">
+        <item quantity="one">%1$d setup recommendation</item>
+        <item quantity="other">%1$d setup recommendations</item>
+    </plurals>
     <string name="diag_rec_grant_adb">Grant WRITE_SECURE_SETTINGS via ADB: adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</string>
     <string name="diag_rec_shizuku">Or start Shizuku and grant it permission for Honor AOD.</string>
     <string name="diag_rec_root">Or grant root access for automatic command execution.</string>
@@ -127,7 +146,10 @@
 
     <string name="banner_preset_success">Preset applied successfully</string>
     <string name="banner_preset_warning">Preset applied with warnings</string>
-    <string name="banner_mode">Mode: %1$s • %2$d/%3$d succeeded</string>
+    <plurals name="banner_mode">
+        <item quantity="one">Mode: %1$s • %2$d of %3$d command succeeded</item>
+        <item quantity="other">Mode: %1$s • %2$d of %3$d commands succeeded</item>
+    </plurals>
     <string name="banner_dismiss">Dismiss status</string>
     <string name="execution_mode_settings">Settings API</string>
     <string name="execution_mode_shizuku">Shizuku</string>
