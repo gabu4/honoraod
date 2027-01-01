@@ -53,10 +53,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.honoraod.R
 import com.example.honoraod.data.model.AodCommand
 import com.example.honoraod.data.model.AodPreset
 import com.example.honoraod.data.model.ExecutionMode
@@ -77,6 +79,10 @@ fun PresetDetailBottomSheet(
     var copiedFeedback by remember { mutableStateOf<String?>(null) }
     var selectedExecutionMode by remember { mutableStateOf(preferredMode) }
     var dropdownExpanded by remember { mutableStateOf(false) }
+    val commandCopiedMessages = preset.commands.indices.map { index ->
+        stringResource(R.string.command_copied, index + 1)
+    }
+    val scriptCopiedMessage = stringResource(R.string.script_copied)
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -116,14 +122,14 @@ fun PresetDetailBottomSheet(
                     }
                     Spacer(modifier = Modifier.width(12.dp))
                     Text(
-                        text = preset.title,
+                        text = localizedPresetTitle(preset),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
                 }
 
                 IconButton(onClick = onDismiss) {
-                    Icon(imageVector = Icons.Rounded.Close, contentDescription = "Close Sheet")
+                    Icon(imageVector = Icons.Rounded.Close, contentDescription = stringResource(R.string.preset_details_close))
                 }
             }
 
@@ -137,7 +143,7 @@ fun PresetDetailBottomSheet(
             ) {
                 Column(modifier = Modifier.padding(14.dp)) {
                     Text(
-                        text = preset.description,
+                        text = localizedPresetDescription(preset),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurface
                     )
@@ -171,7 +177,7 @@ fun PresetDetailBottomSheet(
 
             // Included Commands Section Header
             Text(
-                text = "System Settings & Shell Commands (${preset.commands.size})",
+                text = stringResource(R.string.preset_commands_title, preset.commands.size),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold
             )
@@ -185,7 +191,7 @@ fun PresetDetailBottomSheet(
                     index = index + 1,
                     onCopyAdb = {
                         copyToClipboard(context, cmd.toAdbCommand(), "ADB Command")
-                        copiedFeedback = "Copied command #${index + 1}!"
+                        copiedFeedback = commandCopiedMessages[index]
                     }
                 )
                 Spacer(modifier = Modifier.height(8.dp))
@@ -195,7 +201,7 @@ fun PresetDetailBottomSheet(
 
             // Full ADB Script Section
             Text(
-                text = "Full Multi-Command ADB Script",
+                text = stringResource(R.string.preset_full_script_title),
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary
@@ -232,7 +238,7 @@ fun PresetDetailBottomSheet(
                         OutlinedButton(
                             onClick = {
                                 copyToClipboard(context, preset.toAdbScript(), "ADB Script")
-                                copiedFeedback = "Copied full ADB script!"
+                                copiedFeedback = scriptCopiedMessage
                             }
                         ) {
                             Icon(
@@ -241,7 +247,7 @@ fun PresetDetailBottomSheet(
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Copy Script", fontSize = 12.sp)
+                            Text(stringResource(R.string.button_copy_script), fontSize = 12.sp)
                         }
                     }
                 }
@@ -261,7 +267,7 @@ fun PresetDetailBottomSheet(
 
             // Execution Mode Selector
             Text(
-                text = "Execution Method Strategy",
+                text = stringResource(R.string.execution_strategy),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold
             )
@@ -289,7 +295,7 @@ fun PresetDetailBottomSheet(
                     onDismissRequest = { dropdownExpanded = false }
                 ) {
                     DropdownMenuItem(
-                        text = { Text("Auto Detect (Recommended)") },
+                        text = { Text(stringResource(R.string.execution_auto)) },
                         onClick = {
                             selectedExecutionMode = null
                             onModeSelected(null)
@@ -297,7 +303,7 @@ fun PresetDetailBottomSheet(
                         }
                     )
                     DropdownMenuItem(
-                        text = { Text("Settings Provider API (WRITE_SECURE_SETTINGS)") },
+                        text = { Text(stringResource(R.string.execution_settings_api)) },
                         onClick = {
                             selectedExecutionMode = ExecutionMode.SETTINGS_PROVIDER
                             onModeSelected(ExecutionMode.SETTINGS_PROVIDER)
@@ -305,7 +311,7 @@ fun PresetDetailBottomSheet(
                         }
                     )
                     DropdownMenuItem(
-                        text = { Text("Shizuku Shell Service") },
+                        text = { Text(stringResource(R.string.execution_shizuku)) },
                         onClick = {
                             selectedExecutionMode = ExecutionMode.SHIZUKU
                             onModeSelected(ExecutionMode.SHIZUKU)
@@ -313,7 +319,7 @@ fun PresetDetailBottomSheet(
                         }
                     )
                     DropdownMenuItem(
-                        text = { Text("Root su Shell") },
+                        text = { Text(stringResource(R.string.execution_root)) },
                         onClick = {
                             selectedExecutionMode = ExecutionMode.ROOT
                             onModeSelected(ExecutionMode.ROOT)
@@ -321,7 +327,7 @@ fun PresetDetailBottomSheet(
                         }
                     )
                     DropdownMenuItem(
-                        text = { Text("Manual ADB Script Only") },
+                        text = { Text(stringResource(R.string.execution_manual_adb)) },
                         onClick = {
                             selectedExecutionMode = ExecutionMode.MANUAL_ADB
                             onModeSelected(ExecutionMode.MANUAL_ADB)
@@ -349,14 +355,14 @@ fun PresetDetailBottomSheet(
                         strokeWidth = 2.dp
                     )
                     Spacer(modifier = Modifier.width(10.dp))
-                    Text("Executing Commands...", fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.execution_executing), fontWeight = FontWeight.Bold)
                 } else {
                     Icon(
                         imageVector = Icons.Rounded.PlayArrow,
                         contentDescription = null
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Apply Preset Now", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                    Text(stringResource(R.string.button_apply_preset), fontWeight = FontWeight.Bold, fontSize = 16.sp)
                 }
             }
 
@@ -419,7 +425,7 @@ private fun CommandDetailItemCard(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.ContentCopy,
-                        contentDescription = "Copy ADB Command",
+                        contentDescription = stringResource(R.string.command_copy_adb),
                         modifier = Modifier.size(16.dp),
                         tint = MaterialTheme.colorScheme.primary
                     )
@@ -439,7 +445,7 @@ private fun CommandDetailItemCard(
             if (command.description.isNotBlank()) {
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = command.description,
+                    text = localizedCommandDescription(command),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -448,14 +454,16 @@ private fun CommandDetailItemCard(
     }
 }
 
+@Composable
 private fun getModeLabel(mode: ExecutionMode?): String {
-    return when (mode) {
-        null -> "Auto Detect Best Execution Method"
-        ExecutionMode.SETTINGS_PROVIDER -> "Settings Provider API (WRITE_SECURE_SETTINGS)"
-        ExecutionMode.SHIZUKU -> "Shizuku Shell Service"
-        ExecutionMode.ROOT -> "Root su Shell"
-        ExecutionMode.MANUAL_ADB -> "Manual ADB Script Only"
+    val resource = when (mode) {
+        null -> R.string.execution_auto_short
+        ExecutionMode.SETTINGS_PROVIDER -> R.string.execution_settings_api
+        ExecutionMode.SHIZUKU -> R.string.execution_shizuku
+        ExecutionMode.ROOT -> R.string.execution_root
+        ExecutionMode.MANUAL_ADB -> R.string.execution_manual_adb
     }
+    return stringResource(resource)
 }
 
 private fun copyToClipboard(context: Context, text: String, label: String) {

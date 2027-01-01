@@ -3,8 +3,6 @@ package com.example.honoraod.ui.components
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
-import androidx.compose.foundation.background
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -37,10 +35,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.honoraod.R
 
 @Composable
 fun AdbCommandDialog(
@@ -51,6 +51,8 @@ fun AdbCommandDialog(
     var copiedMessage by remember { mutableStateOf<String?>(null) }
 
     val adbWriteSecureCmd = "adb shell pm grant ${context.packageName} android.permission.WRITE_SECURE_SETTINGS"
+    val adbCopiedMessage = stringResource(R.string.adb_copied)
+    val primaryCopiedMessage = stringResource(R.string.adb_primary_copied)
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -64,7 +66,7 @@ fun AdbCommandDialog(
         },
         title = {
             Text(
-                text = "Grant Execution Permissions",
+                text = stringResource(R.string.adb_dialog_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold
             )
@@ -76,7 +78,7 @@ fun AdbCommandDialog(
                     .verticalScroll(rememberScrollState())
             ) {
                 Text(
-                    text = "Honor AOD customizer requires permission to modify system settings. You can grant this via ADB command, Shizuku, or Root.",
+                    text = stringResource(R.string.adb_dialog_description),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -84,13 +86,13 @@ fun AdbCommandDialog(
                 Spacer(modifier = Modifier.height(14.dp))
 
                 Text(
-                    text = "1. ADB Command (Primary)",
+                    text = stringResource(R.string.adb_step_title),
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary
                 )
                 Text(
-                    text = "Connect phone to PC with USB Debugging turned ON and execute in Terminal:",
+                    text = stringResource(R.string.adb_step_description),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -101,20 +103,20 @@ fun AdbCommandDialog(
                     command = adbWriteSecureCmd,
                     onCopy = {
                         copyToClipboard(context, adbWriteSecureCmd, "WRITE_SECURE_SETTINGS ADB command")
-                        copiedMessage = "Copied WRITE_SECURE_SETTINGS command!"
+                        copiedMessage = adbCopiedMessage
                     }
                 )
 
                 Spacer(modifier = Modifier.height(14.dp))
 
                 Text(
-                    text = "2. Shizuku Service (Wireless ADB)",
+                    text = stringResource(R.string.shizuku_step_title),
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary
                 )
                 Text(
-                    text = "If you use Shizuku, launch the Shizuku app and grant permission to Honor AOD directly without needing a PC.",
+                    text = stringResource(R.string.shizuku_step_description),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -132,14 +134,14 @@ fun AdbCommandDialog(
         },
         confirmButton = {
             Button(onClick = onDismiss) {
-                Text("Got It")
+                Text(stringResource(R.string.button_got_it))
             }
         },
         dismissButton = {
             OutlinedButton(
                 onClick = {
                     copyToClipboard(context, adbWriteSecureCmd, "ADB Command")
-                    copiedMessage = "Copied primary command!"
+                    copiedMessage = primaryCopiedMessage
                 }
             ) {
                 Icon(
@@ -148,7 +150,7 @@ fun AdbCommandDialog(
                     modifier = Modifier.size(16.dp)
                 )
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("Copy Command")
+                Text(stringResource(R.string.button_copy_command))
             }
         },
         modifier = modifier
@@ -173,15 +175,14 @@ private fun CommandBox(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .horizontalScroll(rememberScrollState())
+                modifier = Modifier.weight(1f)
             ) {
                 Text(
                     text = command,
                     fontFamily = FontFamily.Monospace,
                     fontSize = 11.sp,
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = MaterialTheme.colorScheme.onSurface,
+                    softWrap = true
                 )
             }
             IconButton(
@@ -190,7 +191,7 @@ private fun CommandBox(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.ContentCopy,
-                    contentDescription = "Copy command",
+                    contentDescription = stringResource(R.string.copy_command),
                     modifier = Modifier.size(16.dp),
                     tint = MaterialTheme.colorScheme.primary
                 )

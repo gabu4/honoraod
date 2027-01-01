@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
+import com.example.honoraod.R
 import com.example.honoraod.data.model.CompatibilityStatus
 import com.example.honoraod.data.model.DeviceDiagnosticResult
 import com.example.honoraod.data.model.DeviceInfo
@@ -28,32 +29,38 @@ class DeviceDiagnosticService(private val context: Context) {
         }
         val recommendations = mutableListOf<String>()
         if (!permissionStatus.hasAnyExecutionMethod) {
-            recommendations.add("Grant WRITE_SECURE_SETTINGS via ADB command: 'adb shell pm grant ${context.packageName} android.permission.WRITE_SECURE_SETTINGS'")
-            recommendations.add("Or enable Shizuku service and grant Shizuku permission to Honor AOD app")
-            recommendations.add("Or grant Root access to allow automatic shell execution")
+            recommendations.add(context.getString(R.string.diag_rec_grant_adb, context.packageName))
+            recommendations.add(context.getString(R.string.diag_rec_shizuku))
+            recommendations.add(context.getString(R.string.diag_rec_root))
         } else if (!permissionStatus.hasWriteSecureSettings && permissionStatus.canExecuteViaShizuku) {
-            recommendations.add("Shizuku execution active. For direct app setting changes without Shizuku running, grant WRITE_SECURE_SETTINGS via ADB.")
+            recommendations.add(context.getString(R.string.diag_rec_shizuku_active))
         } else if (permissionStatus.hasWriteSecureSettings) {
-            recommendations.add("Direct Settings API access active. All AOD presets can be applied directly.")
+            recommendations.add(context.getString(R.string.diag_rec_settings_api))
         }
 
         if (!deviceInfo.isHonor400or600Series) {
             if (deviceInfo.isHonorDevice) {
-                recommendations.add("Detected Honor device (${deviceInfo.model}). Most Honor AOD settings parameters are compatible, but some Honor 400/600 exclusive features may differ.")
+                recommendations.add(context.getString(R.string.diag_rec_honor_device, deviceInfo.model))
             } else {
-                recommendations.add("Non-Honor device detected (${deviceInfo.manufacturer} ${deviceInfo.model}). AOD system parameters might have different keys on your OS.")
+                recommendations.add(context.getString(R.string.diag_rec_non_honor, deviceInfo.manufacturer, deviceInfo.model))
             }
         }
 
         val summaryMessage = when (compatibilityStatus) {
-            CompatibilityStatus.FULLY_SUPPORTED ->
-                "Fully compatible! Verified Honor ${if (deviceInfo.isHonor400or600Series) "400/600 series" else "device"} with active command execution access."
-            CompatibilityStatus.PARTIALLY_SUPPORTED_NEED_PERMISSIONS ->
-                "Compatible Honor hardware detected, but execution permissions (ADB / Shizuku / Root) are missing."
-            CompatibilityStatus.PARTIALLY_SUPPORTED_OTHER_HONOR ->
-                "Honor device detected (${deviceInfo.model}). Standard AOD features supported; Honor 400/600 exclusive toggles may be limited."
-            CompatibilityStatus.UNSUPPORTED_NON_HONOR ->
-                "Non-Honor device (${deviceInfo.manufacturer} ${deviceInfo.model}). Settings provider commands will attempt execution, but Honor MagicOS specific keys may not apply."
+            CompatibilityStatus.FULLY_SUPPORTED -> context.getString(
+                R.string.diag_summary_fully_supported,
+                if (deviceInfo.isHonor400or600Series) "400/600 series" else "device"
+            )
+            CompatibilityStatus.PARTIALLY_SUPPORTED_NEED_PERMISSIONS -> context.getString(R.string.diag_summary_permissions)
+            CompatibilityStatus.PARTIALLY_SUPPORTED_OTHER_HONOR -> context.getString(
+                R.string.diag_summary_honor,
+                deviceInfo.model
+            )
+            CompatibilityStatus.UNSUPPORTED_NON_HONOR -> context.getString(
+                R.string.diag_summary_non_honor,
+                deviceInfo.manufacturer,
+                deviceInfo.model
+            )
         }
 
         return DeviceDiagnosticResult(

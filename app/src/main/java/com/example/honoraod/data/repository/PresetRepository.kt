@@ -2,6 +2,7 @@ package com.example.honoraod.data.repository
 
 import com.example.honoraod.data.model.AodCommand
 import com.example.honoraod.data.model.AodPreset
+import com.example.honoraod.data.model.AodSecureSettings
 import com.example.honoraod.data.model.SettingTarget
 
 object PresetRepository {
@@ -9,41 +10,39 @@ object PresetRepository {
     val allPresets: List<AodPreset> = listOf(
         AodPreset(
             id = "preset_always_on_full",
-            title = "Always-On 24/7 Mode",
-            description = "Keeps the AOD display visible continuously without turning off automatically.",
+            title = "All-day AOD",
+            description = "Keep AOD enabled continuously throughout the day.",
             isRecommended = true,
-            tags = listOf("24/7", "Full Time", "Continuous"),
             iconName = "Schedule",
             commands = listOf(
-                AodCommand("c1", SettingTarget.SECURE, "aod_switch", "1", "1", "Enable AOD service"),
-                AodCommand("c2", SettingTarget.SECURE, "aod_display_mode", "1", "0", "Set display mode to Full Time 24/7"),
-                AodCommand("c3", SettingTarget.SECURE, "aod_smart_display_mode", "0", "0", "Disable smart screen off when in pocket")
+                AodCommand("c1", SettingTarget.SECURE, AodSecureSettings.AOD_SWITCH, "1", description = "Enable AOD service"),
+                AodCommand("c2", SettingTarget.SECURE, AodSecureSettings.DISPLAY_MODE, "2", description = "Set display mode to all day")
             )
         ),
         AodPreset(
             id = "preset_scheduled_daytime",
-            title = "Smart Scheduled AOD (08:00 - 23:00)",
-            description = "Turns on AOD during active daytime hours and automatically turns off overnight to save battery.",
+            title = "Scheduled AOD",
+            description = "Show AOD from 08:00 to 23:00.",
             isRecommended = true,
-            tags = listOf("Schedule", "Daytime", "Battery Saver"),
             iconName = "AccessTime",
             commands = listOf(
-                AodCommand("c1", SettingTarget.SECURE, "aod_switch", "1", "1", "Enable AOD service"),
-                AodCommand("c2", SettingTarget.SECURE, "aod_display_mode", "2", "0", "Set display mode to Scheduled"),
-                AodCommand("c3", SettingTarget.SECURE, "aod_time_start", "480", "480", "Set start time to 08:00 AM (480 mins)"),
-                AodCommand("c4", SettingTarget.SECURE, "aod_time_end", "1380", "1380", "Set end time to 11:00 PM (1380 mins)")
+                AodCommand("c1", SettingTarget.SECURE, AodSecureSettings.AOD_SWITCH, "1", description = "Enable AOD service"),
+                AodCommand("c2", SettingTarget.SECURE, AodSecureSettings.DISPLAY_MODE, "1", description = "Set display mode to scheduled"),
+                AodCommand("c3", SettingTarget.SECURE, AodSecureSettings.START_HOUR, "8"),
+                AodCommand("c4", SettingTarget.SECURE, AodSecureSettings.START_MINUTE, "0"),
+                AodCommand("c5", SettingTarget.SECURE, AodSecureSettings.END_HOUR, "23"),
+                AodCommand("c6", SettingTarget.SECURE, AodSecureSettings.END_MINUTE, "0")
             )
         ),
         AodPreset(
-            id = "preset_tap_to_show",
-            title = "Tap-to-Show Eco Mode",
-            description = "AOD remains off until you tap the screen, then briefly displays the Always-On screen.",
+            id = "preset_intelligent",
+            title = "Intelligent AOD",
+            description = "Let the device manage when AOD appears.",
             isRecommended = false,
-            tags = listOf("Tap", "Eco", "Power Saver"),
-            iconName = "TouchApp",
+            iconName = "Tune",
             commands = listOf(
-                AodCommand("c1", SettingTarget.SECURE, "aod_switch", "1", "1", "Enable AOD service"),
-                AodCommand("c2", SettingTarget.SECURE, "aod_display_mode", "0", "0", "Set display mode to Tap to Show")
+                AodCommand("c1", SettingTarget.SECURE, AodSecureSettings.AOD_SWITCH, "1", description = "Enable AOD service"),
+                AodCommand("c2", SettingTarget.SECURE, AodSecureSettings.DISPLAY_MODE, "0", description = "Set display mode to intelligent")
             )
         )
     )

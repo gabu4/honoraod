@@ -67,26 +67,22 @@ class CommandExecutionService(private val context: Context) {
     /**
      * Executes all commands in an [AodPreset] sequentially.
      */
-    fun executePreset(preset: AodPreset, preferredMode: ExecutionMode? = null): BatchExecutionResult {
-        val results = mutableListOf<ExecutionResult>()
-        var successCount = 0
-        var failCount = 0
+    fun executePreset(preset: AodPreset, preferredMode: ExecutionMode? = null): BatchExecutionResult =
+        executeCommands(preset.id, preset.commands, preferredMode)
 
-        for (cmd in preset.commands) {
-            val result = executeCommand(cmd, preferredMode)
-            results.add(result)
-            if (result.isSuccess) {
-                successCount++
-            } else {
-                failCount++
-            }
-        }
+    fun executeCommands(
+        batchId: String,
+        commands: List<AodCommand>,
+        preferredMode: ExecutionMode? = null
+    ): BatchExecutionResult {
+        val results = commands.map { command -> executeCommand(command, preferredMode) }
+        val successCount = results.count { it.isSuccess }
 
         return BatchExecutionResult(
-            presetId = preset.id,
-            totalCommands = preset.commands.size,
+            presetId = batchId,
+            totalCommands = commands.size,
             successfulCommands = successCount,
-            failedCommands = failCount,
+            failedCommands = results.size - successCount,
             results = results
         )
     }

@@ -33,9 +33,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.honoraod.R
 import com.example.honoraod.data.model.AodPreset
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -78,12 +81,12 @@ fun PresetItemCard(
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.Star,
-                                contentDescription = "Recommended",
+                                contentDescription = stringResource(R.string.preset_recommended),
                                 modifier = Modifier.size(14.dp)
                             )
                             Spacer(modifier = Modifier.width(2.dp))
                             Text(
-                                text = "RECOMMENDED",
+                                text = stringResource(R.string.preset_recommended),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 10.sp
@@ -97,7 +100,7 @@ fun PresetItemCard(
 
             // Title
             Text(
-                text = preset.title,
+                text = localizedPresetTitle(preset),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface
@@ -107,7 +110,7 @@ fun PresetItemCard(
 
             // Description
             Text(
-                text = preset.description,
+                text = localizedPresetDescription(preset),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 13.sp,
@@ -149,7 +152,7 @@ fun PresetItemCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "${preset.commands.size} command${if (preset.commands.size > 1) "s" else ""}",
+                    text = pluralStringResource(R.plurals.command_count, preset.commands.size, preset.commands.size),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.outline,
                     fontSize = 12.sp
@@ -171,15 +174,15 @@ fun PresetItemCard(
                             strokeWidth = 2.dp
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Applying...", fontSize = 12.sp)
+                        Text(stringResource(R.string.button_applying), fontSize = 12.sp)
                     } else {
                         Icon(
                             imageVector = Icons.Rounded.PlayArrow,
-                            contentDescription = "Apply Preset",
+                            contentDescription = stringResource(R.string.button_apply_preset),
                             modifier = Modifier.size(16.dp)
                         )
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("Apply", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                        Text(stringResource(R.string.button_apply), fontWeight = FontWeight.Bold, fontSize = 12.sp)
                     }
                 }
             }

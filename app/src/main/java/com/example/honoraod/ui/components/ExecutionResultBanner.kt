@@ -24,13 +24,18 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.honoraod.R
 import com.example.honoraod.data.model.BatchExecutionResult
+import com.example.honoraod.data.model.ExecutionMode
+import kotlinx.coroutines.delay
 
 @Composable
 fun ExecutionResultBanner(
@@ -40,6 +45,13 @@ fun ExecutionResultBanner(
     modifier: Modifier = Modifier
 ) {
     val isVisible = result != null || !statusMessage.isNullOrBlank()
+
+    LaunchedEffect(isVisible, statusMessage, result?.timestamp) {
+        if (isVisible) {
+            delay(3_000)
+            onDismiss()
+        }
+    }
 
     AnimatedVisibility(
         visible = isVisible,
@@ -78,14 +90,23 @@ fun ExecutionResultBanner(
                     Spacer(modifier = Modifier.width(10.dp))
                     Column {
                         Text(
-                            text = statusMessage ?: (if (isSuccess) "Preset Applied Successfully" else "Preset Applied with Warnings"),
+                            text = statusMessage ?: stringResource(
+                                if (isSuccess) R.string.banner_preset_success else R.string.banner_preset_warning
+                            ),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Bold,
                             fontSize = 13.sp
                         )
                         if (result != null) {
+                            val modeLabel = when (result.results.firstOrNull()?.executionMode) {
+                                ExecutionMode.SETTINGS_PROVIDER -> stringResource(R.string.execution_mode_settings)
+                                ExecutionMode.SHIZUKU -> stringResource(R.string.execution_mode_shizuku)
+                                ExecutionMode.ROOT -> stringResource(R.string.execution_mode_root)
+                                ExecutionMode.MANUAL_ADB -> stringResource(R.string.execution_mode_manual)
+                                null -> stringResource(R.string.execution_auto_short)
+                            }
                             Text(
-                                text = "Mode: ${result.results.firstOrNull()?.executionMode?.name ?: "AUTO"} • ${result.successfulCommands}/${result.totalCommands} succeeded",
+                                text = stringResource(R.string.banner_mode, modeLabel, result.successfulCommands, result.totalCommands),
                                 style = MaterialTheme.typography.bodySmall,
                                 fontSize = 11.sp,
                                 color = Color.White.copy(alpha = 0.85f)
@@ -100,7 +121,7 @@ fun ExecutionResultBanner(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Close,
-                        contentDescription = "Dismiss status",
+                        contentDescription = stringResource(R.string.banner_dismiss),
                         tint = Color.White,
                         modifier = Modifier.size(16.dp)
                     )

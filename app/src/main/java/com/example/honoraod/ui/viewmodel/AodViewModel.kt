@@ -3,8 +3,15 @@ package com.example.honoraod.ui.viewmodel
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.honoraod.R
+import com.example.honoraod.data.model.AodAppearanceMode
+import com.example.honoraod.data.model.AodCommand
+import com.example.honoraod.data.model.AodDisplayMode
 import com.example.honoraod.data.model.AodPreset
+import com.example.honoraod.data.model.AodSecureSettings
+import com.example.honoraod.data.model.AodSettings
 import com.example.honoraod.data.model.ExecutionMode
+import com.example.honoraod.data.model.SettingTarget
 import com.example.honoraod.data.repository.PresetRepository
 import com.example.honoraod.service.CommandExecutionService
 import com.example.honoraod.service.DeviceDiagnosticService
@@ -26,11 +33,8 @@ class AodViewModel(application: Application) : AndroidViewModel(application) {
     private val _uiState = MutableStateFlow(AodUiState(presets = PresetRepository.allPresets))
     val uiState: StateFlow<AodUiState> = _uiState.asStateFlow()
 
-    init {
-        refreshDiagnostics()
-    }
-
     fun refreshDiagnostics() {
+        refreshAodSettings()
         viewModelScope.launch {
             _uiState.update { it.copy(isLoadingDiagnostics = true) }
             val result = withContext(Dispatchers.IO) {
@@ -43,6 +47,63 @@ class AodViewModel(application: Application) : AndroidViewModel(application) {
                 )
             }
         }
+    }
+
+    fun refreshAodSettings() {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoadingAodSettings = true) }
+            val settings = withContext(Dispatchers.IO) { readAodSettings() }
+            _uiState.update {
+                it.copy(
+                    aodSettings = settings,
+                    isLoadingAodSettings = false
+                )
+            }
+        }
+    }
+
+    fun setAodEnabled(enabled: Boolean) {
+        saveSecureSettings(
+            listOf(secureCommand(AodSecureSettings.AOD_SWITCH, if (enabled) "1" else "0"))
+        )
+    }
+
+    fun setDisplayMode(mode: AodDisplayMode) {
+        saveSecureSettings(
+            listOf(secureCommand(AodSecureSettings.DISPLAY_MODE, mode.secureValue.toString()))
+        )
+    }
+
+    fun setAppearanceMode(mode: AodAppearanceMode) {
+        saveSecureSettings(
+            listOf(secureCommand(AodSecureSettings.FULL_SCREEN_MODE, mode.secureValue.toString()))
+        )
+    }
+
+    fun setNotificationsEnabled(enabled: Boolean) {
+        saveSecureSettings(
+            listOf(secureCommand(AodSecureSettings.SHOW_NOTIFICATIONS, if (enabled) "1" else "0"))
+        )
+    }
+
+    fun setStartTime(hour: Int, minute: Int) {
+        require(hour in 0..23 && minute in 0..59)
+        saveSecureSettings(
+            listOf(
+                secureCommand(AodSecureSettings.START_HOUR, hour.toString()),
+                secureCommand(AodSecureSettings.START_MINUTE, minute.toString())
+            )
+        )
+    }
+
+    fun setEndTime(hour: Int, minute: Int) {
+        require(hour in 0..23 && minute in 0..59)
+        saveSecureSettings(
+            listOf(
+                secureCommand(AodSecureSettings.END_HOUR, hour.toString()),
+                secureCommand(AodSecureSettings.END_MINUTE, minute.toString())
+            )
+        )
     }
 
     fun selectPresetForDetail(preset: AodPreset?) {
@@ -64,11 +125,12 @@ class AodViewModel(application: Application) : AndroidViewModel(application) {
 
     fun applyPreset(preset: AodPreset, mode: ExecutionMode? = null) {
         viewModelScope.launch {
+            val title = localizedPresetTitle(preset)
             _uiState.update {
                 it.copy(
                     isExecuting = true,
                     executingPresetId = preset.id,
-                    statusMessage = "Applying '${preset.title}'..."
+                    statusMessage = getApplication<Application>().getString(R.string.preset_applying, title)
                 )
             }
 
@@ -76,16 +138,24 @@ class AodViewModel(application: Application) : AndroidViewModel(application) {
             val batchResult = withContext(Dispatchers.IO) {
                 commandExecutionService.executePreset(preset, executionModeToUse)
             }
-
-            // Re-run diagnostics to update state if setting changed permissions/state
             val updatedDiagnostics = withContext(Dispatchers.IO) {
                 diagnosticService.runDiagnostics()
             }
-
+            val updatedSettings = withContext(Dispatchers.IO) { readAodSettings() }
             val statusMsg = if (batchResult.isFullySuccessful) {
-                "Successfully applied '${preset.title}' (${batchResult.successfulCommands}/${batchResult.totalCommands} commands)"
+                getApplication<Application>().getString(
+                    R.string.preset_applied_success,
+                    title,
+                    batchResult.successfulCommands,
+                    batchResult.totalCommands
+                )
             } else {
-                "Applied '${preset.title}' with ${batchResult.failedCommands} errors (${batchResult.successfulCommands}/${batchResult.totalCommands} succeeded)"
+                getApplication<Application>().getString(
+                    R.string.preset_applied_warning,
+                    title,
+                    batchResult.successfulCommands,
+                    batchResult.totalCommands
+                )
             }
 
             _uiState.update {
@@ -94,7 +164,8 @@ class AodViewModel(application: Application) : AndroidViewModel(application) {
                     executingPresetId = null,
                     lastExecutionResult = batchResult,
                     statusMessage = statusMsg,
-                    diagnosticResult = updatedDiagnostics
+                    diagnosticResult = updatedDiagnostics,
+                    aodSettings = updatedSettings
                 )
             }
         }
@@ -109,4 +180,61 @@ class AodViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    private fun saveSecureSettings(commands: List<AodCommand>) {
+        if (_uiState.value.isUpdatingAodSettings || commands.isEmpty()) return
+
+        viewModelScope.launch {
+            _uiState.update { it.copy(isUpdatingAodSettings = true) }
+            val (result, updatedSettings) = withContext(Dispatchers.IO) {
+                val executionResult = commandExecutionService.executeCommands(
+                    batchId = "aod_settings",
+                    commands = commands,
+                    preferredMode = _uiState.value.preferredExecutionMode
+                )
+                executionResult to readAodSettings()
+            }
+            val message = if (result.isFullySuccessful) {
+                getApplication<Application>().getString(
+                    R.string.aod_settings_applied,
+                    result.successfulCommands,
+                    result.totalCommands
+                )
+            } else {
+                getApplication<Application>().getString(
+                    R.string.aod_settings_failed,
+                    result.successfulCommands,
+                    result.totalCommands
+                )
+            }
+            _uiState.update {
+                it.copy(
+                    isUpdatingAodSettings = false,
+                    aodSettings = updatedSettings,
+                    lastExecutionResult = result,
+                    statusMessage = message
+                )
+            }
+        }
+    }
+
+    private fun readAodSettings(): AodSettings = AodSettings.fromSecureValues { key ->
+        commandExecutionService.getSetting(SettingTarget.SECURE, key)
+    }
+
+    private fun secureCommand(key: String, value: String) = AodCommand(
+        id = key,
+        target = SettingTarget.SECURE,
+        key = key,
+        value = value
+    )
+
+    private fun localizedPresetTitle(preset: AodPreset): String {
+        val titleResource = when (preset.id) {
+            "preset_always_on_full" -> R.string.preset_all_day_title
+            "preset_scheduled_daytime" -> R.string.preset_scheduled_title
+            "preset_intelligent" -> R.string.preset_intelligent_title
+            else -> R.string.preset_library_title
+        }
+        return getApplication<Application>().getString(titleResource)
+    }
 }

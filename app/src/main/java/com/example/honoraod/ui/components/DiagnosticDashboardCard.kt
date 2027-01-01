@@ -48,9 +48,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.honoraod.R
 import com.example.honoraod.data.model.CompatibilityStatus
 import com.example.honoraod.data.model.DeviceDiagnosticResult
 
@@ -86,19 +88,19 @@ fun DiagnosticDashboardCard(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         imageVector = Icons.Rounded.PhoneAndroid,
-                        contentDescription = "Device Diagnostic",
+                        contentDescription = stringResource(R.string.diagnostic_title),
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(28.dp)
                     )
                     Spacer(modifier = Modifier.width(10.dp))
                     Column {
                         Text(
-                            text = "Device Diagnostic",
+                            text = stringResource(R.string.diagnostic_title),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "Hardware & Permission Status",
+                            text = stringResource(R.string.diagnostic_subtitle),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -117,7 +119,7 @@ fun DiagnosticDashboardCard(
                     } else {
                         Icon(
                             imageVector = Icons.Rounded.Refresh,
-                            contentDescription = "Refresh Diagnostics"
+                            contentDescription = stringResource(R.string.refresh_diagnostics)
                         )
                     }
                 }
@@ -149,21 +151,21 @@ fun DiagnosticDashboardCard(
                 // Honor 400/600 Detection Badge
                 if (deviceInfo.isHonor400or600Series) {
                     StatusBadge(
-                        text = if (deviceInfo.isHonor400Series) "Honor 400 Series Detected" else "Honor 600 Series Detected",
+                        text = stringResource(R.string.honor_series_detected, if (deviceInfo.isHonor400Series) "400" else "600"),
                         containerColor = MaterialTheme.colorScheme.primaryContainer,
                         contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                         icon = Icons.Rounded.Smartphone
                     )
                 } else if (deviceInfo.isHonorDevice) {
                     StatusBadge(
-                        text = "Honor Device (${deviceInfo.model})",
+                        text = stringResource(R.string.honor_device_model, deviceInfo.model),
                         containerColor = MaterialTheme.colorScheme.secondaryContainer,
                         contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
                         icon = Icons.Rounded.Smartphone
                     )
                 } else {
                     StatusBadge(
-                        text = "Non-Honor Device (${deviceInfo.manufacturer})",
+                        text = stringResource(R.string.non_honor_device, deviceInfo.manufacturer),
                         containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                         contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                         icon = Icons.Rounded.Info
@@ -172,10 +174,10 @@ fun DiagnosticDashboardCard(
 
                 // Compatibility Rating Badge
                 val (compatText, compatColor, compatTextColor) = when (diagnosticResult.compatibilityStatus) {
-                    CompatibilityStatus.FULLY_SUPPORTED -> Triple("Fully Compatible", Color(0xFF2E7D32), Color.White)
-                    CompatibilityStatus.PARTIALLY_SUPPORTED_NEED_PERMISSIONS -> Triple("Needs Execution Permissions", Color(0xFFE65100), Color.White)
-                    CompatibilityStatus.PARTIALLY_SUPPORTED_OTHER_HONOR -> Triple("Honor Standard Support", Color(0xFF1565C0), Color.White)
-                    CompatibilityStatus.UNSUPPORTED_NON_HONOR -> Triple("Generic Settings Support", Color(0xFF616161), Color.White)
+                    CompatibilityStatus.FULLY_SUPPORTED -> Triple(stringResource(R.string.compat_fully_supported), Color(0xFF2E7D32), Color.White)
+                    CompatibilityStatus.PARTIALLY_SUPPORTED_NEED_PERMISSIONS -> Triple(stringResource(R.string.compat_permissions_needed), Color(0xFFE65100), Color.White)
+                    CompatibilityStatus.PARTIALLY_SUPPORTED_OTHER_HONOR -> Triple(stringResource(R.string.compat_honor_standard), Color(0xFF1565C0), Color.White)
+                    CompatibilityStatus.UNSUPPORTED_NON_HONOR -> Triple(stringResource(R.string.compat_generic_settings), Color(0xFF616161), Color.White)
                 }
 
                 StatusBadge(
@@ -200,16 +202,18 @@ fun DiagnosticDashboardCard(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = "Model: ${deviceInfo.brand} ${deviceInfo.model} (${deviceInfo.device})",
+                            text = stringResource(R.string.device_model_format, deviceInfo.brand, deviceInfo.model, deviceInfo.device),
                             style = MaterialTheme.typography.bodySmall,
                             fontWeight = FontWeight.SemiBold
                         )
                     }
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "OS: Android ${deviceInfo.androidVersion} (API ${deviceInfo.sdkInt}) ${
-                            deviceInfo.magicOsVersion?.let { "• MagicOS $it" } ?: ""
-                        }",
+                        text = if (deviceInfo.magicOsVersion != null) {
+                            stringResource(R.string.device_os_magic_format, deviceInfo.androidVersion, deviceInfo.sdkInt, deviceInfo.magicOsVersion)
+                        } else {
+                            stringResource(R.string.device_os_format, deviceInfo.androidVersion, deviceInfo.sdkInt)
+                        },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -220,7 +224,7 @@ fun DiagnosticDashboardCard(
 
             // Permissions Status Header
             Text(
-                text = "Execution Permissions",
+                text = stringResource(R.string.execution_permissions),
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface
@@ -231,27 +235,27 @@ fun DiagnosticDashboardCard(
             // Permissions Grid
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 PermissionIndicatorRow(
-                    name = "WRITE_SECURE_SETTINGS (ADB)",
+                    name = stringResource(R.string.secure_settings_permission),
                     isGranted = permissionStatus.hasWriteSecureSettings,
-                    subtext = if (permissionStatus.hasWriteSecureSettings) "Direct Settings API Active" else "Required for direct app execution"
+                    subtext = if (permissionStatus.hasWriteSecureSettings) stringResource(R.string.settings_api_active) else stringResource(R.string.permission_direct_required)
                 )
 
                 val shizukuText = when {
-                    permissionStatus.canExecuteViaShizuku -> "Active & Granted"
-                    permissionStatus.isShizukuAvailable -> "Available (Permission needed)"
-                    else -> "Not Running / Unavailable"
+                    permissionStatus.canExecuteViaShizuku -> stringResource(R.string.shizuku_active)
+                    permissionStatus.isShizukuAvailable -> stringResource(R.string.shizuku_permission_needed)
+                    else -> stringResource(R.string.shizuku_unavailable)
                 }
                 PermissionIndicatorRow(
-                    name = "Shizuku Shell Service",
+                    name = stringResource(R.string.shizuku_service),
                     isGranted = permissionStatus.canExecuteViaShizuku,
                     warning = permissionStatus.isShizukuAvailable && !permissionStatus.isShizukuPermissionGranted,
                     subtext = shizukuText
                 )
 
                 PermissionIndicatorRow(
-                    name = "Root Shell Access",
+                    name = stringResource(R.string.root_access),
                     isGranted = permissionStatus.isRootAvailable,
-                    subtext = if (permissionStatus.isRootAvailable) "Root su available" else "No root access"
+                    subtext = if (permissionStatus.isRootAvailable) stringResource(R.string.root_available) else stringResource(R.string.root_missing)
                 )
             }
 
@@ -275,7 +279,7 @@ fun DiagnosticDashboardCard(
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Grant ADB", fontSize = 13.sp)
+                    Text(stringResource(R.string.button_grant_adb), fontSize = 13.sp)
                 }
 
                 if (permissionStatus.isShizukuAvailable && !permissionStatus.isShizukuPermissionGranted) {
@@ -289,7 +293,7 @@ fun DiagnosticDashboardCard(
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Shizuku", fontSize = 13.sp)
+                        Text(stringResource(R.string.button_shizuku), fontSize = 13.sp)
                     }
                 }
             }
@@ -315,7 +319,7 @@ fun DiagnosticDashboardCard(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = "${diagnosticResult.recommendations.size} Setup Recommendations",
+                            text = stringResource(R.string.recommendations_count, diagnosticResult.recommendations.size),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.primary
@@ -323,7 +327,7 @@ fun DiagnosticDashboardCard(
                     }
                     Icon(
                         imageVector = if (expandedRecommendations) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-                        contentDescription = "Toggle recommendations",
+                        contentDescription = stringResource(R.string.toggle_recommendations),
                         tint = MaterialTheme.colorScheme.primary
                     )
                 }
@@ -442,7 +446,11 @@ private fun PermissionIndicatorRow(
                 .padding(horizontal = 10.dp, vertical = 4.dp)
         ) {
             Text(
-                text = if (isGranted) "GRANTED" else if (warning) "ACTION REQ" else "MISSING",
+                text = stringResource(
+                    if (isGranted) R.string.permission_granted
+                    else if (warning) R.string.permission_action_required
+                    else R.string.permission_missing
+                ),
                 style = MaterialTheme.typography.labelSmall,
                 color = if (isGranted) Color(0xFF1B5E20) else if (warning) Color(0xFFE65100) else Color(0xFFC62828),
                 fontWeight = FontWeight.Bold,

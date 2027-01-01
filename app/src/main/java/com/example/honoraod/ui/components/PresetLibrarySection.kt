@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.example.honoraod.R
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 
@@ -15,13 +17,13 @@ fun PresetLibraryHeader(
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
         Text(
-            text = "AOD Presets",
+            text = stringResource(R.string.preset_library_title),
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onBackground
         )
         Text(
-            text = "$presetCount preset${if (presetCount != 1) "s" else ""} available",
+            text = stringResource(R.string.presets_available, presetCount),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
