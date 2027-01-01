@@ -8,7 +8,7 @@
     <string name="open_diagnostics_permission_warning">Open diagnostics - execution permission missing</string>
     <string name="language_english">English</string>
     <string name="language_hungarian">Magyar</string>
-    <string name="license_menu">License: GPL-3.0-only</string>
+    <string name="about_license">About and license</string>
     <string name="license_dialog_title">Honor AOD license</string>
     <string name="license_dialog_notice">Copyright © Honor AOD contributors. This app is free software licensed under GNU GPL version 3 only. You may redistribute and modify it under those terms. It comes without warranty. The complete license text follows.</string>
 

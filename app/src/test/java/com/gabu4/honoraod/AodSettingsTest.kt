@@ -36,16 +36,47 @@ class AodSettingsTest {
     }
 
     @Test
-    fun invalidOrUnsetSecureValuesRemainUnknown() {
+    fun missingNonTimeSecureValuesDefaultToZeroWhileTimesRemainUnset() {
         val settings = AodSettings.fromSecureValues { null }
+
+        assertEquals(false, settings.isEnabled)
+        assertEquals(AodDisplayMode.INTELLIGENT, settings.displayMode)
+        assertEquals(AodAppearanceMode.PARTIAL, settings.appearanceMode)
+        assertEquals(false, settings.showNotifications)
+        assertNull(settings.startHour)
+        assertNull(settings.startMinute)
+        assertNull(settings.endHour)
+        assertNull(settings.endMinute)
+    }
+
+    @Test
+    fun unreadableNonTimeSecureValuesDefaultToZero() {
+        val settings = AodSettings.fromSecureValues { "unreadable" }
+
+        assertEquals(false, settings.isEnabled)
+        assertEquals(AodDisplayMode.INTELLIGENT, settings.displayMode)
+        assertEquals(AodAppearanceMode.PARTIAL, settings.appearanceMode)
+        assertEquals(false, settings.showNotifications)
+        assertNull(settings.startHour)
+        assertNull(settings.startMinute)
+        assertNull(settings.endHour)
+        assertNull(settings.endMinute)
+    }
+
+    @Test
+    fun unsupportedSecureValuesRemainUnknown() {
+        val values = mapOf(
+            AodSecureSettings.AOD_SWITCH to "2",
+            AodSecureSettings.DISPLAY_MODE to "99",
+            AodSecureSettings.FULL_SCREEN_MODE to "99",
+            AodSecureSettings.SHOW_NOTIFICATIONS to "2"
+        )
+
+        val settings = AodSettings.fromSecureValues(values::get)
 
         assertNull(settings.isEnabled)
         assertNull(settings.displayMode)
         assertNull(settings.appearanceMode)
         assertNull(settings.showNotifications)
-        assertNull(settings.startHour)
-        assertNull(settings.startMinute)
-        assertNull(settings.endHour)
-        assertNull(settings.endMinute)
     }
 }

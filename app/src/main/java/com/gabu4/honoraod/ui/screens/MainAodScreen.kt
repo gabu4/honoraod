@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -164,13 +165,6 @@ fun MainAodScreen(
                                     languageMenuExpanded = false
                                 }
                             )
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.license_menu)) },
-                                onClick = {
-                                    showLicenseDialog = true
-                                    languageMenuExpanded = false
-                                }
-                            )
                         }
                     }
                     IconButton(onClick = { viewModel.showAdbDialog(true) }) {
@@ -258,6 +252,7 @@ fun MainAodScreen(
                             onRequestShizuku = viewModel::requestShizukuPermission
                         )
                     }
+                    item { AboutLicenseFooter(onClick = { showLicenseDialog = true }) }
                 }
             }
 
@@ -270,6 +265,7 @@ fun MainAodScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     item { AodSettingsPanel(uiState, viewModel) }
+                    item { AboutLicenseFooter(onClick = { showLicenseDialog = true }) }
                 }
             }
         }
@@ -300,6 +296,22 @@ fun MainAodScreen(
 
     if (uiState.showAdbDialog) {
         AdbCommandDialog(onDismiss = { viewModel.showAdbDialog(false) })
+    }
+}
+
+@Composable
+private fun AboutLicenseFooter(onClick: () -> Unit) {
+    TextButton(
+        onClick = onClick,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 8.dp, vertical = 8.dp),
+        contentPadding = PaddingValues(horizontal = 24.dp, vertical = 14.dp)
+    ) {
+        Text(
+            text = stringResource(R.string.about_license),
+            modifier = Modifier.fillMaxWidth()
+        )
     }
 }
 

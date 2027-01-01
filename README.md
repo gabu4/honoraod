@@ -74,8 +74,8 @@ The helper exits with an error if `adb` is missing, the device is unauthorized, 
 
 ### Magyar
 
-A Honor AOD saját forráskódja a **GNU General Public License v3.0 only** (`GPL-3.0-only`) licence alatt érhető el. A teljes licencszöveget a gyökérkönyvtárban lévő [`LICENSE`](LICENSE) fájl tartalmazza; az alkalmazásban a fejléc nyelvmenüjéből is megnyitható. Az egyes külső függőségekre és harmadik féltől származó tartalmakra azok saját licencei vonatkoznak.
+A Honor AOD saját forráskódja a **GNU General Public License v3.0 only** (`GPL-3.0-only`) licence alatt érhető el. A teljes licencszöveget a gyökérkönyvtárban lévő [`LICENSE`](LICENSE) fájl tartalmazza; az alkalmazás bármelyik képernyőjének alján található **Névjegy és licenc** gombbal is megnyitható. Az egyes külső függőségekre és harmadik féltől származó tartalmakra azok saját licencei vonatkoznak.
 
 ### English
 
-Honor AOD's own source code is licensed under the **GNU General Public License v3.0 only** (`GPL-3.0-only`). The complete license is in the root [`LICENSE`](LICENSE) file and can also be opened from the language menu in the app header. External dependencies and third-party materials remain under their respective licenses.
+Honor AOD's own source code is licensed under the **GNU General Public License v3.0 only** (`GPL-3.0-only`). The complete license is in the root [`LICENSE`](LICENSE) file and can also be opened with the **About and license** button at the bottom of either app screen. External dependencies and third-party materials remain under their respective licenses.

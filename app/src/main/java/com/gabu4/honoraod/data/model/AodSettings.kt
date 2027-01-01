@@ -45,17 +45,17 @@ data class AodSettings(
 ) {
     companion object {
         fun fromSecureValues(valueFor: (String) -> String?): AodSettings = AodSettings(
-            isEnabled = parseSwitch(valueFor(AodSecureSettings.AOD_SWITCH)),
-            displayMode = AodDisplayMode.fromSecureValue(valueFor(AodSecureSettings.DISPLAY_MODE)?.toIntOrNull()),
-            appearanceMode = AodAppearanceMode.fromSecureValue(valueFor(AodSecureSettings.FULL_SCREEN_MODE)?.toIntOrNull()),
-            showNotifications = parseSwitch(valueFor(AodSecureSettings.SHOW_NOTIFICATIONS)),
+            isEnabled = parseSwitch(valueFor(AodSecureSettings.AOD_SWITCH) ?: "0"),
+            displayMode = AodDisplayMode.fromSecureValue(valueFor(AodSecureSettings.DISPLAY_MODE)?.toIntOrNull() ?: 0),
+            appearanceMode = AodAppearanceMode.fromSecureValue(valueFor(AodSecureSettings.FULL_SCREEN_MODE)?.toIntOrNull() ?: 0),
+            showNotifications = parseSwitch(valueFor(AodSecureSettings.SHOW_NOTIFICATIONS) ?: "0"),
             startHour = parseTimePart(valueFor(AodSecureSettings.START_HOUR), 0..23),
             startMinute = parseTimePart(valueFor(AodSecureSettings.START_MINUTE), 0..59),
             endHour = parseTimePart(valueFor(AodSecureSettings.END_HOUR), 0..23),
             endMinute = parseTimePart(valueFor(AodSecureSettings.END_MINUTE), 0..59)
         )
 
-        private fun parseSwitch(value: String?): Boolean? = when (value?.toIntOrNull()) {
+        private fun parseSwitch(value: String?): Boolean? = when (value?.toIntOrNull() ?: 0) {
             0 -> false
             1 -> true
             else -> null
